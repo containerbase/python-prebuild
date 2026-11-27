@@ -38,6 +38,8 @@ jobs:
           save-cache: true
       - run: pnpm oxfmt
 
+      - run: pnpm lint:markdown
+
       - name: Install the workflow linters
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
