@@ -57,4 +57,5 @@ jobs:
           title: 'chore: update the release streams of the trigger file'
           body: ${{ steps.trigger.outputs.summary }}
           labels: ci:skip-build
+          reviewers: viceice
           add-paths: renovate.Dockerfile
