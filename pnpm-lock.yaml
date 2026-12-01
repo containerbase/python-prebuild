@@ -184,6 +184,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      markdownlint:
+        specifier: '*'
+        version: 0.42.2
     devDependencies:
       husky:
         specifier: 9.1.7
