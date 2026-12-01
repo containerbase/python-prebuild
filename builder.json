@@ -5,5 +5,6 @@
   "versioning": "docker",
   "startVersion": "3.9.0",
   "ignoredVersions": [],
-  "reverse": true
+  "reverse": true,
+  "eol": { "product": "python", "stream": "minor" }
 }
