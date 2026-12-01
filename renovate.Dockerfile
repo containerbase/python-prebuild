@@ -8,22 +8,22 @@
 # makes lint happy
 FROM scratch
 
-# EOL 2025-10
-# renovate: datasource=docker depName=python versioning=docker
-ENV PYTHON_VERSION=3.9.25
-
-# EOL 2026-10
-# renovate: datasource=docker depName=python versioning=docker
-ENV PYTHON_VERSION=3.10.22
-
-# EOL 2027-10
+# EOL: 2027-10
 # renovate: datasource=docker depName=python versioning=docker
 ENV PYTHON_VERSION=3.11.18
 
-# EOL 2028-10
+# EOL: 2028-10
 # renovate: datasource=docker depName=python versioning=docker
 ENV PYTHON_VERSION=3.12.16
 
-# EOL 2029-10
+# EOL: 2029-10
 # renovate: datasource=docker depName=python versioning=docker
 ENV PYTHON_VERSION=3.13.18
+
+# EOL: 2030-10
+# renovate: datasource=docker depName=python versioning=docker
+ENV PYTHON_VERSION=3.14.10
+
+# EOL: 2031-10
+# renovate: datasource=docker depName=python versioning=docker
+ENV PYTHON_VERSION=3.15.2
