@@ -26,4 +26,4 @@ ENV PYTHON_VERSION=3.14.10
 
 # EOL: 2031-10
 # renovate: datasource=docker depName=python versioning=docker
-ENV PYTHON_VERSION=3.15.2
+ENV PYTHON_VERSION=3.15.3
