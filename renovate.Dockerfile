@@ -22,7 +22,7 @@ ENV PYTHON_VERSION=3.13.18
 
 # EOL: 2030-10
 # renovate: datasource=docker depName=python versioning=docker
-ENV PYTHON_VERSION=3.14.10
+ENV PYTHON_VERSION=3.14.11
 
 # EOL: 2031-10
 # renovate: datasource=docker depName=python versioning=docker
