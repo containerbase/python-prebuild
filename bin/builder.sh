@@ -48,9 +48,25 @@ if [[ ! -f "/usr/local/share/python-build/${VERSION}" ]]; then
   sed -i -E 's/#[a-z0-9]+"/"/' "/usr/local/share/python-build/${VERSION}"
 fi
 
-echo "Building ${NAME} ${VERSION} for ${CODENAME}-${ARCH}"
-python-build ${BUILD_ARGS} "${VERSION}" "/usr/local/${NAME}/${VERSION}"
+PREFIX="/usr/local/${NAME}/${VERSION}"
 
+# no static libpython and no C test modules, python-build keeps `--enable-shared`
+export PYTHON_CONFIGURE_OPTS="--without-static-libpython --disable-test-modules"
+
+echo "Building ${NAME} ${VERSION} for ${CODENAME}-${ARCH}"
+python-build ${BUILD_ARGS} "${VERSION}" "${PREFIX}"
+
+# not needed at runtime, like the official python images: the test suites, and
+# the tkinter based modules with the idle launchers, `_tkinter` isn't built.
+# Keep them when the builder ever installs `tk-dev`.
+echo "Removing unused files from ${NAME} ${VERSION}"
+find "${PREFIX}/lib" -depth -type d \( -name test -o -name tests -o -name idle_test \) -exec rm -rf '{}' +
+find "${PREFIX}/lib" -mindepth 2 -maxdepth 2 -type d \( -name idlelib -o -name tkinter -o -name turtledemo \) -exec rm -rf '{}' +
+find "${PREFIX}/bin" -name 'idle*' -delete
+
+echo "Stripping debug symbols from ${NAME} ${VERSION}"
+find "${PREFIX}" -type f \( -name '*.so' -o -name '*.so.*' \) -exec strip --strip-unneeded '{}' +
+find "${PREFIX}/bin" -type f -name 'python*' ! -name '*-config' ! -name '*.py' -exec strip --strip-unneeded '{}' +
 
 "/usr/local/${NAME}/${VERSION}/bin/python" -v
 
