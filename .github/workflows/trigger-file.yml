@@ -28,7 +28,7 @@ jobs:
 
       - name: Update the trigger file
         id: trigger
-        uses: containerbase/internal-tools@9ccf03b4039f815850241e07d1617c85a5e3a1c2 # v5.6.9
+        uses: containerbase/internal-tools@a17a345c60e81f9e2f322ef99ddf51e1eb9eebf9 # v5.6.11
         with:
           command: trigger-file
 
